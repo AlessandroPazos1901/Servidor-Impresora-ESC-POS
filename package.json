@@ -1,26 +1,20 @@
 {
-  "name": "thermal-printer-server",
-  "version": "1.0.0",
-  "description": "Servidor local para impresión térmica de comandas",
-  "main": "server.js",
+  "name": "agente-impresion-comandas",
+  "version": "2.0.0",
+  "description": "Agente local que imprime comandas: escucha kitchen_print_jobs por Supabase Realtime y envía ESC/POS por TCP 9100",
+  "main": "agent.js",
   "scripts": {
-    "start": "node server.js",
-    "dev": "nodemon server.js",
-    "ngrok": "node start-ngrok.js",
-    "prod": "node start-ngrok.js"
+    "start": "node agent.js",
+    "check": "node src/printer/formatter.selfcheck.js"
+  },
+  "engines": {
+    "node": ">=22"
   },
   "dependencies": {
-    "@ngrok/ngrok": "^1.5.2",
-    "cors": "^2.8.5",
+    "@supabase/supabase-js": "^2.49.4",
     "dotenv": "^17.2.3",
-    "express": "^4.21.2",
     "iconv-lite": "^0.7.0"
   },
-  "devDependencies": {
-    "nodemon": "^3.1.10"
-  },
-  "keywords": [],
-  "author": "",
   "license": "ISC",
   "type": "commonjs"
 }
