@@ -34,7 +34,20 @@ restaurante (navegador) ── inserta pedido ──► Supabase: trigger encola
 Una cola por impresora: si cocina y barra comparten impresora, las comandas no se mezclan en el papel.
 El formato es una copia byte a byte de `SUNAPI/app/Services/KitchenFormatter.php` (80 mm, CP850, 47 columnas).
 
-## Instalación
+## Instalación con el .exe (lo normal)
+
+1. Copia `agente-impresion.exe` a la PC que queda prendida en el local (la de caja). No hace falta instalar Node.
+2. Doble clic. Pide permiso de administrador y después:
+   - el usuario y la contraseña del admin del restaurante (los mismos de la app), y los prueba;
+   - la IP de la impresora de cocina y la de barra (vacío si esa área no imprime).
+3. Listo: queda en `C:\ProgramData\AgenteImpresion`, arranca con Windows y se reinicia solo si se cae.
+
+Para cambiar la contraseña o una IP, vuelve a abrir el `.exe` y responde otra vez.
+Windows puede avisar "Windows protegió su PC" porque el `.exe` no está firmado: **Más información → Ejecutar de todas formas**.
+
+Armar el `.exe` (en la PC de desarrollo, con `../restaurante/.env` al lado): `npm run exe` → `dist/agente-impresion.exe`.
+
+## Instalación manual (con Node)
 
 Requisitos: Windows, Node.js 22+ y que la PC esté en la misma red que las impresoras.
 
@@ -62,3 +75,5 @@ Requisitos: Windows, Node.js 22+ y que la PC esté en la misma red que las impre
 | `src/printer/transport.js` | Envío TCP con semántica `sent` / `failed` / `uncertain` (solo IPv4 privadas) |
 | `src/printer/formatter.selfcheck.js` | Self-check con `assert` |
 | `install.ps1` | Instalación como tarea programada |
+| `instalar.js` | Entrada del `.exe`: instala con doble clic; con `--servicio` corre el agente |
+| `build-exe.mjs` | Arma el `.exe` (Node SEA) |

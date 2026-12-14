@@ -5,7 +5,8 @@
   "main": "agent.js",
   "scripts": {
     "start": "node agent.js",
-    "check": "node src/printer/formatter.selfcheck.js"
+    "check": "node src/printer/formatter.selfcheck.js",
+    "exe": "node build-exe.mjs"
   },
   "engines": {
     "node": ">=22"
